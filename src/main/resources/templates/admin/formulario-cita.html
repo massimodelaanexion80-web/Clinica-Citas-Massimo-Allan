@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cita administrativa | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<header class="site-header"><div class="wrap nav"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div><a th:href="@{/admin/citas}">Volver al listado</a></div></header>
+<main class="wrap content narrow"><p class="eyebrow">ADMINISTRACIÓN</p><h1 th:text="${citaId == null ? 'Registrar una cita' : 'Editar cita médica'}"></h1>
+<section class="panel"><form th:action="${citaId == null} ? @{/admin/citas/guardar} : @{/admin/citas/guardar/{id}(id=${citaId})}" th:object="${citaFormulario}" method="post">
+<p class="alert error" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+<label for="pacienteId">Paciente registrado</label><select id="pacienteId" th:field="*{pacienteId}" required><option value="">Seleccioná paciente</option>
+<option th:each="p : ${pacientes}" th:value="${p.id}" th:text="|${p.nombre} (${p.correo})|"></option></select><p class="field-error" th:errors="*{pacienteId}" th:if="${#fields.hasErrors('pacienteId')}"></p>
+<label for="medico">Médico</label><input id="medico" type="text" th:field="*{medico}" maxlength="100" required><p class="field-error" th:errors="*{medico}" th:if="${#fields.hasErrors('medico')}"></p>
+<label for="fecha">Fecha</label><input id="fecha" type="date" th:field="*{fecha}" required><p class="field-error" th:errors="*{fecha}" th:if="${#fields.hasErrors('fecha')}"></p>
+<label for="hora">Hora</label><input id="hora" type="time" th:field="*{hora}" min="08:00" max="16:30" step="1800" required><p class="field-error" th:errors="*{hora}" th:if="${#fields.hasErrors('hora')}"></p>
+<label for="motivo">Motivo</label><textarea id="motivo" th:field="*{motivo}" rows="3" maxlength="200" required></textarea><p class="field-error" th:errors="*{motivo}" th:if="${#fields.hasErrors('motivo')}"></p>
+<label for="estado">Estado</label><select id="estado" th:field="*{estado}"><option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option></select>
+<p class="helper">Horario provisional: lunes a viernes, 08:00 a 16:30. Se evita repetir médico, fecha y hora.</p>
+<button type="submit" class="primary">Guardar cita</button></form></section></main></body></html>

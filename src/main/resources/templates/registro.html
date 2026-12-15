@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de paciente | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<main class="auth-container"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div>
+<section class="panel"><p class="eyebrow">NUEVO PACIENTE</p><h1>Crear una cuenta</h1>
+<p class="muted">Tus datos se usarán para identificar las citas que solicitás.</p>
+<form th:action="@{/registro}" th:object="${registroFormulario}" method="post">
+<label for="nombre">Nombre completo</label><input id="nombre" type="text" th:field="*{nombre}" required maxlength="100" autocomplete="name">
+<p class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+<label for="correo">Correo electrónico</label><input id="correo" type="email" th:field="*{correo}" required maxlength="160" autocomplete="email">
+<p class="field-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+<label for="contrasena">Contraseña</label><input id="contrasena" type="password" name="contrasena" required minlength="8" maxlength="72" autocomplete="new-password">
+<p class="field-error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></p>
+<p class="helper">Mínimo 8 caracteres. No compartás tu contraseña.</p>
+<button type="submit" class="primary">Crear cuenta</button></form>
+<p class="bottom">¿Ya tenés cuenta? <a th:href="@{/login}">Ingresá aquí</a></p></section></main></body></html>

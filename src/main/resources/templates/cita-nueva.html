@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar cita | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<header class="site-header"><div class="wrap nav"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div>
+<a th:href="@{/paciente/citas}">Volver a mis citas</a></div></header>
+<main class="wrap content narrow"><p class="eyebrow">PORTAL DEL PACIENTE</p><h1>Solicitar una cita</h1>
+<p class="muted">Elegí un horario futuro. Si alguien ya lo reservó, el sistema te lo indicará.</p>
+<section class="panel"><form th:action="@{/paciente/citas}" th:object="${citaFormulario}" method="post">
+<div class="alert error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+<label for="fecha">Fecha</label><input id="fecha" type="date" th:field="*{fecha}" th:attr="min=${fechaMinima}" required>
+<p class="field-error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></p>
+<label for="hora">Hora</label><input id="hora" type="time" th:field="*{hora}" min="08:00" max="16:30" step="1800" required>
+<p class="field-error" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}"></p>
+<label for="motivo">Motivo de la cita</label><textarea id="motivo" th:field="*{motivo}" rows="3" maxlength="200" placeholder="Por ejemplo: consulta general" required></textarea>
+<p class="field-error" th:if="${#fields.hasErrors('motivo')}" th:errors="*{motivo}"></p>
+<p class="helper">Disponibilidad provisional: lunes a viernes, de 08:00 a 16:30, en intervalos de 30 minutos.</p>
+<button type="submit" class="primary">Confirmar solicitud</button></form></section></main></body></html>

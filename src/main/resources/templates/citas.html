@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis citas | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<header class="site-header"><div class="wrap nav"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div>
+<form th:action="@{/logout}" method="post"><button type="submit" class="link-button">Cerrar sesión</button></form></div></header>
+<main class="wrap content"><div class="heading"><div><p class="eyebrow">PORTAL DEL PACIENTE</p>
+<h1 th:text="|Hola, ${usuario.nombre}|"></h1><p class="muted">Revisá tus próximas citas o solicitá una nueva.</p></div>
+<a class="primary as-link" th:href="@{/paciente/citas/nueva}">+ Solicitar cita</a></div>
+<div class="alert success" th:if="${exito}" th:text="${exito}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div>
+<section class="panel table-panel"><h2>Mis citas médicas</h2>
+<div class="empty" th:if="${#lists.isEmpty(citas)}">Todavía no tenés citas. Usá “Solicitar cita” para crear la primera.</div>
+<div class="table-scroll" th:unless="${#lists.isEmpty(citas)}"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Motivo</th><th>Médico</th><th>Estado</th><th>Acción</th></tr></thead>
+<tbody><tr th:each="cita : ${citas}"><td th:text="${#temporals.format(cita.fecha, 'dd/MM/yyyy')}"></td>
+<td th:text="${#temporals.format(cita.hora, 'HH:mm')}"></td><td th:text="${cita.motivo}"></td><td th:text="${cita.medico != null ? cita.medico : 'Pendiente de asignación'}"></td>
+<td><span class="status" th:classappend="${cita.estado.name() == 'CANCELADA'} ? ' cancelled' : ''" th:text="${cita.estado}"></span></td>
+<td><form th:if="${cita.estado.name() == 'SOLICITADA'}" th:action="@{/paciente/citas/{id}/cancelar(id=${cita.id})}" method="post" onsubmit="return confirm('¿Cancelar esta cita?');">
+<button type="submit" class="danger-link">Cancelar</button></form><span class="muted" th:if="${cita.estado.name() == 'CANCELADA'}">—</span></td></tr></tbody></table></div>
+</section><p class="tiny">Horario de demostración: lunes a viernes, 8:00 a. m. a 4:30 p. m., cada 30 minutos.</p></main></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administración de citas | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<header class="site-header"><div class="wrap nav"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div>
+<form th:action="@{/logout}" method="post"><button class="link-button" type="submit">Cerrar sesión</button></form></div></header>
+<main class="wrap content"><div class="heading"><div><p class="eyebrow">ADMINISTRACIÓN</p><h1>Gestión de citas médicas</h1><p class="muted">Módulo de Allan integrado con usuarios y citas del sistema.</p></div>
+<a class="primary as-link" th:href="@{/admin/citas/nueva}">+ Registrar cita</a></div>
+<p class="alert success" th:if="${exito}" th:text="${exito}"></p><p class="alert error" th:if="${error}" th:text="${error}"></p>
+<nav class="admin-actions"><a th:href="@{/admin/citas/agenda}">Agenda diaria</a><a th:href="@{/admin/citas/agenda/semanal}">Agenda semanal</a></nav>
+<section class="panel table-panel"><h2>Listado de citas</h2><div class="table-scroll"><table><thead><tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody><tr th:each="c : ${citas}"><td th:text="${c.id}"></td><td th:text="${c.paciente.nombre}"></td>
+<td th:text="${c.medico != null ? c.medico : 'Pendiente de asignación'}"></td>
+<td th:text="${#temporals.format(c.fecha,'dd/MM/yyyy')}"></td><td th:text="${#temporals.format(c.hora,'HH:mm')}"></td>
+<td th:text="${c.estado}"></td><td><a th:href="@{/admin/citas/editar/{id}(id=${c.id})}">Editar</a>
+<form th:if="${c.estado.name() != 'CANCELADA'}" th:action="@{/admin/citas/cancelar/{id}(id=${c.id})}" method="post" class="inline" onsubmit="return confirm('¿Cancelar la cita?')"><button type="submit" class="danger-link">Cancelar</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(citas)}"><td colspan="7">No hay citas registradas.</td></tr></tbody></table></div></section>
+</main></body></html>

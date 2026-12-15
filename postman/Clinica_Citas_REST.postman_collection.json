@@ -1,0 +1,222 @@
+{
+  "info": {
+    "_postman_id": "a272886a-aef5-4d40-a3b5-ca2d289dcf14",
+    "name": "Clínica Citas REST - Massimo y Allan",
+    "description": "API de paciente con HTTP Basic solamente para localhost. Requiere paciente registrado; los endpoints no usan la contraseña de MySQL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - GET mis citas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/citas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "citas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2 - POST crear cita",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if(pm.response.code === 201) pm.environment.set(\"cita_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fecha\": \"{{fecha_cita}}\",\n  \"hora\": \"10:00\",\n  \"motivo\": \"Consulta general de prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/citas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "citas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3 - GET cita creada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/citas/{{cita_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "citas",
+            "{{cita_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4 - PATCH cancelar cita",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200 y cita cancelada\", () => {pm.response.to.have.status(200); pm.expect(pm.response.json().estado).to.eql(\"CANCELADA\");});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"CANCELADA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/citas/{{cita_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "citas",
+            "{{cita_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5 - GET cita ajena",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/citas/{{cita_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "citas",
+            "{{cita_id}}"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{paciente_correo2}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{paciente_password2}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cita ajena no accesible (403 o 404)\", () => { pm.expect([403, 404]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{paciente_correo}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{paciente_password}}",
+        "type": "string"
+      }
+    ]
+  }
+}

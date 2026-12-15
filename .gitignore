@@ -1,0 +1,22 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+/data/
+
+# Archivos de configuración privada
+.env.*
+*.local.properties
+application-local.properties
+application-secrets.properties
+
+# Archivos temporales
+*.tmp
+*.bak
+
+# Archivos de bases de datos locales
+*.db
+*.sqlite
+*.sqlite3

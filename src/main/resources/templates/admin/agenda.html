@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda diaria | Clínica</title><link rel="stylesheet" th:href="@{/css/estilos.css}"></head><body>
+<header class="site-header"><div class="wrap nav"><div class="brand"><div class="symbol">+</div><span>Clínica • Gestión de citas</span></div><a th:href="@{/admin/citas}">Volver a citas</a></div></header>
+<main class="wrap content"><p class="eyebrow">ADMINISTRACIÓN</p><h1>Agenda diaria</h1>
+<form th:action="@{/admin/citas/agenda}" method="get" class="filter-form"><label>Seleccioná la fecha</label><input type="date" name="fecha" th:value="${fecha}" required><button type="submit" class="primary">Consultar</button></form>
+<section class="panel table-panel"><h2 th:text="|Citas del ${#temporals.format(fecha,'dd/MM/yyyy')}|"></h2><div class="table-scroll"><table><thead><tr><th>Hora</th><th>Paciente</th><th>Médico</th><th>Estado</th></tr></thead><tbody>
+<tr th:each="c : ${citas}"><td th:text="${#temporals.format(c.hora,'HH:mm')}"></td><td th:text="${c.paciente.nombre}"></td><td th:text="${c.medico != null ? c.medico : 'Sin asignar'}"></td><td th:text="${c.estado}"></td></tr>
+<tr th:if="${#lists.isEmpty(citas)}"><td colspan="4">No hay citas registradas para ese día.</td></tr></tbody></table></div></section></main></body></html>
